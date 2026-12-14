@@ -105,6 +105,7 @@ const companyLogos: Record<string,string> = {
   "StepStone Group":"/company-logos/bso-supplied/stepstone-group.jpg",
   "TD Securities":"/company-logos/bso-supplied/td.webp",
   "TPH":"/company-logos/bso-supplied/tudor-pickering-holt.webp",
+  "Tudor, Pickering, Holt & Co.":"/company-logos/bso-supplied/tudor-pickering-holt.webp",
   "UBS":"/company-logos/bso-supplied/ubs.webp",
   "University Pension Plan Ontario":"/company-logos/bso-supplied/university-pension-plan-ontario.webp",
   "Ventum Financial":"/company-logos/bso-supplied/ventum-financial.webp",
@@ -113,7 +114,7 @@ const companyLogos: Record<string,string> = {
 const firmGroups = [
   {label:"Big 6 Canadian bank",weight:60,companies:new Set<string>(["RBC Capital Markets","TD Securities","BMO Capital Markets","Scotiabank Global Banking and Markets","CIBC Capital Markets","National Bank Capital Markets"])},
   {label:"Global bulge bracket",weight:58,companies:new Set<string>(["Goldman Sachs","J.P. Morgan","JPMorgan","Morgan Stanley","Bank of America","Citi","Barclays","UBS","BNP Paribas","Société Générale"])},
-  {label:"Independent advisory",weight:48,companies:new Set<string>(["Evercore","Rothschild & Co.","Rothschild & Co","Perella Weinberg Partners","PWP","TPH","Mizuho / Greenhill"])},
+  {label:"Independent advisory",weight:48,companies:new Set<string>(["Evercore","Rothschild & Co.","Rothschild & Co","Perella Weinberg Partners","PWP","TPH","Tudor, Pickering, Holt & Co.","Mizuho / Greenhill"])},
   {label:"Global bank",weight:44,companies:new Set<string>(["Jefferies","Macquarie","Macquarie Capital","Wells Fargo","Cantor Fitzgerald","MUFG","Crédit Agricole","Crédit Agricole CIB","Natixis"])},
   {label:"Independent dealer",weight:34,companies:new Set<string>(["Canaccord Genuity","Stifel Canada","Raymond James Ltd.","Desjardins Capital Markets","ATB Capital Markets","ATB Cormark Capital Markets","INFOR Financial","Origin Merchant Partners","Peters & Co.","Agentis Capital","Bloom Burton","Bloom Burton & Co."])},
   {label:"Corporate finance advisory",weight:28,companies:new Set<string>(["iA Capital Markets","Deloitte Corporate Finance","KPMG Corporate Finance","PwC","PwC Corporate Finance / Deals","EY Corporate Finance","EY-Parthenon Corporate Finance","MNP Corporate Finance","Baker Tilly Canada Capital","Baker Tilly Canada Capital Corporation","BDO Canada","BDO M&A & Capital Markets","Alvarez & Marsal","RSM Canada","Richter","Doane Grant Thornton","Raymond Chabot Grant Thornton"])},
@@ -137,7 +138,7 @@ classifyCompanies("Global Bank",[
   "Jefferies","Macquarie","Macquarie Capital","MUFG","Natixis","Société Générale","UBS","Wells Fargo","Cantor Fitzgerald",
 ]);
 classifyCompanies("Global Independent Advisory",[
-  "Evercore","Greenhill & Co.","Mizuho / Greenhill","Perella Weinberg Partners","PWP","Rothschild & Co.","Rothschild & Co","TPH",
+  "Evercore","Greenhill & Co.","Mizuho / Greenhill","Perella Weinberg Partners","PWP","Rothschild & Co.","Rothschild & Co","TPH","Tudor, Pickering, Holt & Co.",
 ]);
 classifyCompanies("Corporate Finance Advisory",[
   "Alvarez & Marsal","Baker Tilly Canada Capital","Baker Tilly Canada Capital Corporation","BDO Canada","BDO M&A & Capital Markets","Deloitte Corporate Finance",
