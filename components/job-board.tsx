@@ -18,6 +18,39 @@ type LoadedJob = { id:string; externalJobId:string; featured:boolean; job:Job };
 type JobGroup = { key:string; primary:Job; variants:Job[] };
 type BoardMode = "home"|"jobs"|"companies"|"landing"|"company"|"detail";
 
+/**
+ * What a firm gets typed as, when that is not its name.
+ *
+ * Search matches the company, title, category, location and level of a row. A firm everybody
+ * calls by its initials is invisible to that: "tph" matches nothing in "Tudor, Pickering, Holt
+ * & Co." Each entry here is folded into the text a row is searched against, so the short name
+ * finds it without the name on the card changing.
+ */
+const searchAliases: Record<string,string> = {
+  "Tudor, Pickering, Holt & Co.":"TPH Tudor Pickering Holt",
+  "TPH":"Tudor Pickering Holt",
+  "AIMCo":"Alberta Investment Management Corporation",
+  "BCI":"British Columbia Investment Management Corporation",
+  "BMO Capital Markets":"Bank of Montreal",
+  "CIBC Capital Markets":"Canadian Imperial Bank of Commerce",
+  "CIBC Commercial Banking":"Canadian Imperial Bank of Commerce",
+  "CPP Investments":"CPPIB Canada Pension Plan",
+  "HOOPP":"Healthcare of Ontario Pension Plan",
+  "J.P. Morgan":"JPMorgan JP Morgan JPM",
+  "Morgan Stanley":"MS",
+  "National Bank Capital Markets":"NBF National Bank Financial",
+  "Ontario Teachers' Pension Plan":"OTPP Teachers",
+  "PSP Investments":"Public Sector Pension Investment Board",
+  "RBC Capital Markets":"Royal Bank of Canada",
+  "Rothschild & Co.":"Rothschild and Co",
+  "TD Securities":"Toronto-Dominion",
+  "Goldman Sachs":"GS",
+  "Bank of America":"BofA BAML Merrill Lynch",
+  "Perella Weinberg Partners":"PWP",
+  "PWP":"Perella Weinberg Partners",
+};
+
+
 const companyLogos: Record<string,string> = {
   "AIMCo":"/company-logos/bso-supplied/aimco.webp",
   "Agentis Capital":"/company-logos/bso-supplied/agentis-capital.webp",
@@ -325,7 +358,7 @@ export default function JobBoard({mode="home",initialCompany=null,initialRows,la
   const companies=useMemo(()=>Array.from(new Set(jobs.map(job=>job.company))).map(name=>({name,type:companyTypes[name]??"Investment Firm",count:jobs.filter(job=>job.company===name).length})),[jobs]);
   const availableCategories=Array.from(new Set(jobs.map(job=>job.category)));
   const categories=["All career paths",...careerPathOrder.filter(path=>availableCategories.includes(path)),...availableCategories.filter(path=>!careerPathOrder.includes(path)).sort()]; const levels=["All levels",...rankOrder.filter(rank=>jobs.some(job=>job.seniority===rank))];
-  const filtered=useMemo(()=>{const matches=jobs.filter(j=>`${j.company} ${j.title} ${j.category} ${j.location} ${j.seniority}`.toLowerCase().includes(query.toLowerCase())&&(category==="All career paths"||j.category===category)&&(level==="All levels"||j.seniority===level)&&(!companyFilter||j.company===companyFilter));if(category==="All career paths"&&!companyFilter)return matches;return [...matches].sort((a,b)=>{const left=organicRankById.get(a.id),right=organicRankById.get(b.id);return (right?.baseScore??0)-(left?.baseScore??0)||(right?.rotation??0)-(left?.rotation??0);});},[jobs,query,category,level,companyFilter,organicRankById]);
+  const filtered=useMemo(()=>{const matches=jobs.filter(j=>`${j.company} ${searchAliases[j.company]??""} ${j.title} ${j.category} ${j.location} ${j.seniority}`.toLowerCase().includes(query.toLowerCase())&&(category==="All career paths"||j.category===category)&&(level==="All levels"||j.seniority===level)&&(!companyFilter||j.company===companyFilter));if(category==="All career paths"&&!companyFilter)return matches;return [...matches].sort((a,b)=>{const left=organicRankById.get(a.id),right=organicRankById.get(b.id);return (right?.baseScore??0)-(left?.baseScore??0)||(right?.rotation??0)-(left?.rotation??0);});},[jobs,query,category,level,companyFilter,organicRankById]);
   const quickViewRef=useRef<HTMLElement>(null); const quickViewCloseRef=useRef<HTMLButtonElement>(null);
   const closeQuickView=useCallback(()=>setSelected(null),[]);
   useModalDialog(Boolean(selected),closeQuickView,quickViewRef,quickViewCloseRef);
